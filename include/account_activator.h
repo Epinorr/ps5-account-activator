@@ -27,10 +27,9 @@ enum account_activator_error {
     ACCOUNT_ACTIVATOR_ERR_ARGUMENT = -1000,
     ACCOUNT_ACTIVATOR_ERR_USERNAME = -1001,
     ACCOUNT_ACTIVATOR_ERR_USER_REGISTRY = -1002,
-    ACCOUNT_ACTIVATOR_ERR_ACCOUNT_ID = -1003,
     ACCOUNT_ACTIVATOR_ERR_GENERATED_ID = -1004,
 };
 
 /* Returns 0 on success; changed is 1 only if registry values were written. */
-int account_activator_run(char username[USERNAME_MAX], int *changed, int *error_code,
+int account_activator_run(int user_id, char username[USERNAME_MAX], int *changed, int *error_code,
                           int *account_number, uint64_t *account_id);

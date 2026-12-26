@@ -18,21 +18,19 @@ jobs:
       - name: Checkout payload
         uses: actions/checkout@v4
 
-      - name: Cache PS5 Payload SDK & Vendor
+      - name: Cache PS5 Payload SDK
         id: cache-sdk
         uses: actions/cache@v4
         with:
-          path: |
-            ${{ runner.temp }}/ps5-payload-sdk
-            .vendor
-          key: ${{ runner.os }}-ps5-sdk-v0.42-vendor-v1.1
+          path: ${{ runner.temp }}/ps5-payload-sdk
+          key: ${{ runner.os }}-ps5-sdk-dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0
 
-      - name: Checkout PS5 Payload SDK v0.42
+      - name: Checkout PS5 Payload SDK
         if: steps.cache-sdk.outputs.cache-hit != 'true'
         uses: actions/checkout@v4
         with:
           repository: ps5-payload-dev/sdk
-          ref: v0.42
+          ref: dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0
           path: sdk
 
       - name: Install SDK host dependencies
@@ -42,8 +40,7 @@ jobs:
           sudo apt-get install -y \
             clang-18 \
             lld-18 \
-            python3 \
-            xxd
+            llvm-18
 
       - name: Install PS5 Payload SDK
         if: steps.cache-sdk.outputs.cache-hit != 'true'
@@ -51,11 +48,6 @@ jobs:
         run: |
           set -euxo pipefail
           make DESTDIR="${{ runner.temp }}/ps5-payload-sdk" clean install
-
-      - name: Validate Project Structure
-        run: |
-          set -euxo pipefail
-          python3 tools/validate_project.py
 
       - name: Build payload
         env:

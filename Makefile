@@ -10,32 +10,29 @@ ELF := AIO-Activator.elf
 
 CFLAGS := -std=gnu11 -DPS5 -O2 -Wall -Wextra -Werror \
           -Wno-unused-parameter -ffunction-sections -fdata-sections \
-          -I. -Iinclude -Iinclude/generated
+          -Iinclude
 
 LDFLAGS := -Wl,--gc-sections
 LDADD := -lSceUserService -lSceRegMgr -lSceSystemService -lkernel
 
-SRCS := np-fake-signin.c \
+SRCS := src/main.c \
         src/account_activator.c \
         src/notification.c
 
 OBJS := $(SRCS:.c=.o)
 
-.PHONY: all generated clean
+HDRS := $(wildcard include/*.h)
+
+.PHONY: all clean
 
 all: $(ELF)
 
-$(ELF): generated $(OBJS)
+$(ELF): $(OBJS)
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(OBJS) $(LDADD)
 	$(PS5_PAYLOAD_SDK)/bin/prospero-strip --strip-all $@
 
-%.o: %.c generated include/account_activator.h include/notification.h
+%.o: %.c $(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
-
-generated:
-	bash ./tools/prepare_upstream.sh
 
 clean:
 	rm -f $(ELF) $(OBJS)
-	rm -rf include/generated output .vendor .build
-	rm -f include/auth_dat.h include/config_dat.h
