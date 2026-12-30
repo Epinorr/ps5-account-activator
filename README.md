@@ -30,18 +30,13 @@
 ## 📋 Requirements
 
 - A jailbroken **PlayStation 5**. The bundled SDK revision includes firmware support up to **14.42**.
-- An ELF loader listening on your console (commonly port `9021`).
+- An ELF loader like payload manager.
 
 ## 🚀 Quick Start
 
 1. Download `AIO-Activator.elf` from the [latest release](../../releases/latest).
 2. Log in to the user profile you want to activate.
-3. Send the payload:
-
-   ```bash
-   nc <PS5_IP> 9021 < AIO-Activator.elf
-   ```
-
+3. Load the payload.
 4. Wait for the notification, then **reboot** the console.
 
 > [!TIP]
